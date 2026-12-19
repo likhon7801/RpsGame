@@ -153,6 +153,7 @@ async function play(index) {
     document.getElementById("computerMove").textContent = theirs;
     document.getElementById("computerEmoji").textContent = emojiFor(theirs);
     document.getElementById("key").textContent = data.key;
+    document.getElementById("formula").textContent = 'HMAC-SHA256(key, "' + theirs + '")';
 
     movesSection.classList.add("d-none");
     resultEl.className = "result-card " + data.result;
