@@ -1,9 +1,11 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Caching.Memory;
+using RpsGame.HelpBot;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMemoryCache();
+builder.Services.AddHelpBot(builder.Configuration);
 
 var port = Environment.GetEnvironmentVariable("PORT");
 if (port != null) builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
@@ -70,6 +72,8 @@ app.MapPost("/api/play", (PlayRequest req, IMemoryCache cache) =>
         result
     });
 });
+
+app.MapHelpBot();
 
 app.Run();
 

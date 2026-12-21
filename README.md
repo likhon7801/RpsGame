@@ -14,6 +14,15 @@ A configurable single-player Rock Paper Scissors game built with C# and ASP.NET 
 - Single-use game rounds.
 - Docker support for containerized deployment.
 
+## Help bot
+
+I added a Help button for questions about the game. It works in two steps:
+
+1. Common questions ("what beats Rock?", "best strategy?") are answered directly from the game rules, so no AI is needed.
+2. Other questions are sent to an AI model, together with the current rules so that it has the correct facts.
+
+The AI part needs the `HELPBOT_API_KEY` environment variable. Without it, the rule-based answers still work.
+
 ## Technologies
 
 - C#

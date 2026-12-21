@@ -201,9 +201,10 @@ function randomName() {
   const used = new Set(moves.map(m => m.trim().toLowerCase()));
   const free = namePool.filter(n => !used.has(n.toLowerCase()));
   if (free.length > 0) return free[Math.floor(Math.random() * free.length)];
-  let k = 2;
-  while (used.has(("nova " + k).toLowerCase())) k++;
-  return "Nova " + k;
+  const pick = () => namePool[Math.floor(Math.random() * namePool.length)];
+  let name;
+  do { name = pick() + " " + pick(); } while (used.has(name.toLowerCase()));
+  return name;
 }
 
 function renderSettings() {
@@ -235,6 +236,7 @@ function renderSettings() {
     moveListEl.appendChild(row);
   });
   document.getElementById("removeMoves").disabled = moves.length <= 3;
+  document.getElementById("addMoves").disabled = moves.length >= 99;
   validate();
 }
 
