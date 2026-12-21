@@ -49,10 +49,6 @@ public static class HelpBotEndpoints
             if (!rules.IsValid || rules.Count > 99 || rules.Moves.Any(m => m.Length > 40))
                 return Results.BadRequest(new HelpResponse("The move list is not valid (odd number, at least 3, unique names).", "error"));
 
-            var direct = RuleBasedAnswerer.TryAnswer(question, rules);
-            if (direct is not null)
-                return Results.Ok(new HelpResponse(direct, "rules"));
-
             try
             {
                 var ai = await llm.AskAsync(BuildPrompt(rules), question, ct);
@@ -62,6 +58,9 @@ public static class HelpBotEndpoints
             {
                 log.LogWarning(ex, "Help bot AI call failed");
             }
+
+            var direct = RuleBasedAnswerer.TryAnswer(question, rules);
+            if (direct is not null) return Results.Ok(new HelpResponse(direct, "rules"));
 
             return Results.Ok(new HelpResponse(
                 "I can answer questions like \"What wins against " + rules.Moves[0] + "?\", \"Does " + rules.Moves[1 % rules.Count] +
